@@ -261,10 +261,10 @@ const createColumns = ({
           style: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '4px' },
         }, [
           h(RowAction, { value: row }),
-          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.logs'), onClick: () => openLogs(row) }, { icon: () => h(SvgIcon, { icon: 'tabler:file-text' }) }),
-          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.detail'), onClick: () => openDetail(row) }, { icon: () => h(SvgIcon, { icon: 'tabler:info-circle' }) }),
-          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.restart'), onClick: () => handleRestart(row) }, { icon: () => h(SvgIcon, { icon: 'tabler:refresh' }) }),
-          h(NButton, { size: 'tiny', quaternary: true, type: 'error', title: t('common.delete'), onClick: () => handleRemove(row) }, { icon: () => h(SvgIcon, { icon: 'tabler:trash' }) }),
+          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.logs'), onClick: () => openLogs(row) }, { icon: () => h(SvgIcon, { icon: 'tabler-file-text' }) }),
+          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.detail'), onClick: () => openDetail(row) }, { icon: () => h(SvgIcon, { icon: 'fa-solid--info-circle' }) }),
+          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.restart'), onClick: () => handleRestart(row) }, { icon: () => h(SvgIcon, { icon: 'tabler--refresh' }) }),
+          h(NButton, { size: 'tiny', quaternary: true, type: 'error', title: t('common.delete'), onClick: () => handleRemove(row) }, { icon: () => h(SvgIcon, { icon: 'material-symbols-delete' }) }),
         ])
       },
     },
