@@ -32,8 +32,10 @@ A server, NAS navigation panel, Homepage, Browser homepage.
 
 ![](./doc/images/main-dark.png)
 
-> [!IMPORTANT]
-> In order to maintain the livelihood, the author added some [`PRO`](https://pro.sun-panel.top) function, so the project temporarily entered a closed source state.; At present, the latest version of the open source is `v1.3.0`, [Please see the latest version of closed source](https://github.com/hslr-s/sun-panel/releases).; When the modular technology is developed, the separation of the PRO and the programs will be opened again, and the closed source will have no effect on ordinary users.; Let's look forward to open source again, and at the same time, we are welcome to supervise and review the security of the program.
+> [!NOTE]
+> This is a fork based on the Sun-Panel source code (MIT License). The PRO authorization system, its online account/login/version-check calls, and all PRO feature gates and badges have been removed. All features in the codebase (including Docker management, custom JS/CSS and site settings) are available without any authorization. The original author's copyright notice and MIT license remain unchanged.
+>
+> 本仓库是基于 Sun-Panel 源码（MIT 许可）的派生版本：已移除 PRO 授权体系、对外联网的账号/登录/版本检查调用，以及所有 PRO 功能门禁与徽标。代码库中的全部功能（含 Docker 管理、自定义 JS/CSS、站点设置等）均无需授权即可使用。原作者版权声明与 MIT 许可证保持不变。
 
 
 ## 😎 Features

@@ -4,7 +4,6 @@
   },
   "adminSettingUsers": {
     "EditpasswordPlaceholder": "请输入新密码，留空密码不变",
-    "addUserNoProText": "非 PRO 授权最多只能创建两个账号",
     "alertText": "账号之间的数据不互通。",
     "appName": "账号管理",
     "currentUseUsername": "当前账号",
@@ -14,7 +13,6 @@
       "roleRequired": "请选择角色",
       "usernameRequired": "请输入账号且大于5个字符"
     },
-    "noProCreateLimitWarning": "非 PRO 最多只能创建两个账号",
     "passwordPlaceholder": "请输入密码",
     "pblicText": "公开",
     "role": "角色",
@@ -46,21 +44,14 @@
   "apps": {
     "about": {
       "QR": "二维码(推荐)",
-      "alreadyLatestVersion": "已经是最新版本",
       "appName": "关于",
       "author": "作者：",
-      "checkFailed": "检查更新失败，请点此去官网查看",
-      "checkUpdate": "检查新版本",
-      "checkUploadTip1": "1. 如果部署机在有联网的情况下，一直检查失败，请检查部署机的时间是否为任意时区标准时间。",
-      "checkUploadTip2": "2. 仅支持检查是否有新版本，不支持在线更新。更新前请务必查看更新日志和备份数据！",
-      "checkUploadTip3": "3. 如果想体验 beta 版本，请勾选后再次检查",
       "communicationGroup": "交流群：",
       "discussions": "交流社区：",
       "donate": "🧧打赏",
       "faq": "常见问题",
       "frontVersionText": "前端编译时间",
       "groupChat": "QQ、TG交流群",
-      "haveNewVersion": "有新版本",
       "issue": "建议反馈：",
       "viewUpdateLog": "点此查看更新日志",
       "website": "网站："
@@ -182,30 +173,6 @@
       "stopOpenApi": "停用OpenAPI",
       "updateTokenDialogText": "你确定要继续操作吗，继续操作Token将失效"
     },
-    "proAuth": {
-      "FAQButton": "查看常见问题",
-      "card": {
-        "expiredText": "已于{date}过期",
-        "notExpiredText": "{date}到期",
-        "upgradePRO": "升级为PRO"
-      },
-      "funcDescription": "功能比较",
-      "goToSunPanelAuthSite": "授权官网",
-      "hideProBadgeText": "隐藏所有的 PRO 功能徽章以及说明",
-      "login": "登录",
-      "loginSunPanel": "登录Sun-Panel授权平台",
-      "logout": "退出",
-      "logoutConfirm": "你确定要退出PRO授权账号吗？",
-      "notLogin": "未登录",
-      "password": "密码",
-      "refreshAuth": "刷新授权信息",
-      "registerAccount": "没有账号，去注册",
-      "serverError": "授权服务器出错了，请稍后再试",
-      "textDescription": "由于作者需要维持生计，故而在项目中增添了一些仅限Pro授权用户享有的特色功能。若您愿意，可以通过授权平台购买支持，这不仅是对作者辛勤开发的认可，更是激励作者继续探索、增添更多精彩功能的动力源泉。此项支持完全基于您的自愿，作者深知您的慷慨与信任，因此，即便在未来增加更多优秀Pro功能的同时，也依然会不断推出免费的功能，敬请期待...❤️❤️❤️",
-      "tokenExpired": "授权账号登录已失效，请刷新页面后重新登录",
-      "username": "账号",
-      "usernameWithPasswordIsNotEmpty": "账号和密码不可以为空"
-    },
     "uploadsFileManager": {
       "alertText": "你可以在这里管理你上传过的壁纸和图标",
       "appName": "上传文件管理",
@@ -318,7 +285,6 @@
       "accountExist": "账号已存在，请尝试添加其他账号",
       "accountSwitch": "账号切换",
       "addAccount": "添加已有账号",
-      "addAccountQuantityLimit": "非 RPO 授权，限制账号切换数量为{number}个",
       "failed": "失效",
       "loggedInAccount": "已登录账号",
       "logoutAllConfirmText": "您确定要安全退出全部账号吗？",
@@ -336,7 +302,6 @@
     "searchBox": {
       "iconUploadHint": "图标图片推荐使用svg格式，推荐1:1比例",
       "inputPlaceholder": "请输入搜索内容",
-      "noProAuth": "非 PRO 授权，除默认搜索引擎之外，最多只能添加2个自定义搜索引擎",
       "openWithNewOpen": "搜索结果使用新窗口打开",
       "searchEngineManage": "搜索引擎管理",
       "uploadImage": "选择上传图片/图标",
@@ -435,9 +400,6 @@
     "goToLogin": "前往登录",
     "openLanUrl": "打开局域网地址",
     "openWanUrl": "打开公网地址"
-  },
-  "proAuth": {
-    "appName": "PRO授权"
   },
   "settingUserInfo": {
     "confirmLogoutText": "你确定要退出登录吗？",

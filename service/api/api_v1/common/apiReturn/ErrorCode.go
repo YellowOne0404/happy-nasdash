@@ -11,7 +11,6 @@ const (
 	ErrCodeNoCurrentPermission           = 1005
 	ErrCodeAccountDoesNotExist           = 1006
 	ErrCodeOldPasswordError              = 1007
-	ErrCodeNoPROAuthorization            = 1008
 
 	ErrCodeDatabaseError        = 1200
 	ErrCodePleaseKeepAtLeastOne = 1201
@@ -21,10 +20,6 @@ const (
 	ErrCodeUnsupportedFileFormat = 1301
 
 	ErrCodeParameterFormatError                  = 1400
-	ErrCodeProAuthIncorrectUsernameOrPassword    = 1411
-	ErrCodeProAuthAccountDisabledOrNotActivated  = 1412
-	ErrCodeProAuthAccountDoesNotExist            = 1413
-	ErrCodeProAuthServerError                    = 1414
 	ErrCodeCustomJSAndCSSFilePreservationFailure = 1430
 )
 
@@ -37,7 +32,6 @@ var ErrorCodeMap = map[int]error{
 	ErrCodeNoCurrentPermission:           errors.New("no permission"),                     // 无权限
 	ErrCodeAccountDoesNotExist:           errors.New("account does not exist"),            // 账号不存在
 	ErrCodeOldPasswordError:              errors.New("old password error"),                // 旧密码不正确
-	ErrCodeNoPROAuthorization:            errors.New("no PRO authorization"),              // 没有PRO授权
 
 	// 数据类
 	ErrCodeDatabaseError:        errors.New("database error"),           // 数据库错误
@@ -48,11 +42,6 @@ var ErrorCodeMap = map[int]error{
 	ErrCodeUnsupportedFileFormat: errors.New("unsupported file format"), // 不被支持的格式文件
 
 	ErrCodeParameterFormatError: errors.New("parameter format error"), // 参数格式错误
-
-	ErrCodeProAuthIncorrectUsernameOrPassword:   errors.New("incorrect username or password"),    // proAuth:账号密码错误
-	ErrCodeProAuthAccountDisabledOrNotActivated: errors.New("account disabled or not activated"), // proAuth:账号已停用
-	ErrCodeProAuthAccountDoesNotExist:           errors.New("account does not exist"),            // proAuth:账号不存在
-	ErrCodeProAuthServerError:                   errors.New("server error"),                      // proAuth:服务器错误
 
 	ErrCodeCustomJSAndCSSFilePreservationFailure: errors.New("custom JS and CSS file preservation failure"),
 }
