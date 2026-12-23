@@ -225,6 +225,6 @@ func Logo() {
 	versionInfo := cmn.GetSysVersionInfo()
 	fmt.Println("Version:", versionInfo.Version)
 	fmt.Println("Welcome to the happy-nasdash.")
-	fmt.Println("Project address:", "https://github.com/hslr-s/happy-nasdash")
+	fmt.Println("Project address:", "https://github.com/hslr-s/sun-panel")
 
 }
