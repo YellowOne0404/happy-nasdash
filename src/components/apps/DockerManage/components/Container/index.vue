@@ -1,10 +1,13 @@
 <script lang="ts" setup>
 import { h, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { NAlert, NDataTable, NEllipsis, NTag } from 'naive-ui'
+import { NAlert, NButton, NCheckbox, NDataTable, NEllipsis, NTag, useDialog, useMessage } from 'naive-ui'
 import type { DataTableColumns } from 'naive-ui'
 import type { ComponentPublicInstance } from 'vue'
 import { useDockerStore } from '../../store/docker'
 import { RowAction, RowName } from './table'
+import ContainerLogsModal from './ContainerLogsModal.vue'
+import ContainerDetailModal from './ContainerDetailModal.vue'
+import ContainerCreateModal from './ContainerCreateModal.vue'
 import { DockerContainerInfoState } from '@/enums/docker'
 import { t } from '@/locales'
 import { SvgIcon } from '@/components/common'
@@ -12,6 +15,8 @@ import { useDomainLinks } from '@/hooks/useDomainLinks'
 import { PanelCardType, PanelItemIconTypeEnum, PanelItemOpenMethodEnum } from '@/enums'
 import { useTriggerUpdateItemData } from '@/hooks/useTriggerUpdateItemData'
 import { EditItem } from '@/views/home/components'
+import { removeContainer, restartContainer } from '@/api/docker/container'
+import { apiRespErrMsg } from '@/utils/cmn/apiMessage'
 
 const loadingList = ref(false)
 let intervalId: any
@@ -19,10 +24,73 @@ const dockerState = useDockerStore()
 const domainLinks = useDomainLinks()
 const nSpace = ref<HTMLElement | ComponentPublicInstance | null>(null)
 const dataTableHeight = ref(0)
+const ms = useMessage()
+const dialog = useDialog()
 
 const alertBoxRef = ref<HTMLElement | ComponentPublicInstance | null>(null)
 const editItemInfo = ref<Panel.Info | null>(null)
 const editItemInfoShow = ref(false)
+
+const logsModalShow = ref(false)
+const logsModalContainer = ref<Docker.Container.Info | null>(null)
+const detailModalShow = ref(false)
+const detailModalContainer = ref<Docker.Container.Info | null>(null)
+const createModalShow = ref(false)
+const removeForce = ref(false)
+
+function openLogs(row: Docker.Container.Info) {
+  logsModalContainer.value = row
+  logsModalShow.value = true
+}
+
+function openDetail(row: Docker.Container.Info) {
+  detailModalContainer.value = row
+  detailModalShow.value = true
+}
+
+async function handleRestart(row: Docker.Container.Info) {
+  try {
+    const { code, msg } = await restartContainer(row.id)
+    if (code !== 0)
+      ms.error(msg || t('common.failed'))
+    else
+      ms.success(t('common.saveSuccess'))
+    dockerState.refreshContainerList()
+  }
+  catch (error) {
+    apiRespErrMsg(error)
+  }
+}
+
+function handleRemove(row: Docker.Container.Info) {
+  removeForce.value = false
+  dialog.warning({
+    title: t('common.warning'),
+    content: () => h('div', [
+      h('div', { style: 'margin-bottom:8px' }, t('apps.dockerManage.containerRemoveConfirm', { name: row.name })),
+      h(NCheckbox, {
+        checked: removeForce.value,
+        'onUpdate:checked': (v: boolean) => { removeForce.value = v },
+      }, { default: () => t('apps.dockerManage.containerRemoveForce') }),
+    ]),
+    positiveText: t('common.delete'),
+    negativeText: t('common.cancel'),
+    onPositiveClick: async () => {
+      try {
+        const { code, msg } = await removeContainer({ id: row.id, force: removeForce.value })
+        if (code !== 0) {
+          ms.error(msg || t('common.failed'))
+          return
+        }
+        ms.success(t('common.deleteSuccess'))
+        dockerState.refreshContainerList()
+      }
+      catch (error) {
+        apiRespErrMsg(error)
+      }
+    },
+  })
+}
 
 const createColumns = ({
   sendMail,
@@ -186,15 +254,18 @@ const createColumns = ({
       },
       key: 'action',
       fixed: 'right',
-      width: 100,
+      width: 250,
       align: 'center',
       render(row) {
-        return h(
-          RowAction,
-          {
-            value: row,
-          },
-        )
+        return h('div', {
+          style: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '4px' },
+        }, [
+          h(RowAction, { value: row }),
+          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.logs'), onClick: () => openLogs(row) }, { icon: () => h(SvgIcon, { icon: 'tabler:file-text' }) }),
+          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.detail'), onClick: () => openDetail(row) }, { icon: () => h(SvgIcon, { icon: 'tabler:info-circle' }) }),
+          h(NButton, { size: 'tiny', quaternary: true, title: t('apps.dockerManage.restart'), onClick: () => handleRestart(row) }, { icon: () => h(SvgIcon, { icon: 'tabler:refresh' }) }),
+          h(NButton, { size: 'tiny', quaternary: true, type: 'error', title: t('common.delete'), onClick: () => handleRemove(row) }, { icon: () => h(SvgIcon, { icon: 'tabler:trash' }) }),
+        ])
       },
     },
     {
@@ -313,6 +384,14 @@ onUnmounted(() => {
     <!-- 没有PRO授权仅能查看状态，不可以操作。 -->
     <div class="flex flex-col h-full gap-2">
       <div>
+        <div class="flex items-center justify-between mb-2">
+          <NButton size="small" type="success" @click="createModalShow = true">
+            {{ t('apps.dockerManage.createContainer') }}
+          </NButton>
+          <NButton size="small" :loading="loadingList" @click="() => { dockerState.refreshContainerList() }">
+            {{ $t('common.refresh') }}
+          </NButton>
+        </div>
         <NAlert type="info" closable @after-leave="handleResize">
           {{ t('apps.dockerManage.alertText') }}
         </NAlert>
@@ -340,6 +419,10 @@ onUnmounted(() => {
     </div>
 
     <EditItem v-model:visible="editItemInfoShow" :item-info="editItemInfo" is-out-add @done="handleEditSuccess" />
+
+    <ContainerLogsModal v-model:show="logsModalShow" :container="logsModalContainer" />
+    <ContainerDetailModal v-model:show="detailModalShow" :container="detailModalContainer" />
+    <ContainerCreateModal v-model:show="createModalShow" @done="() => dockerState.refreshContainerList()" />
   </div>
 </template>
 

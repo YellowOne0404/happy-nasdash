@@ -16,6 +16,11 @@ func InitContainer(router *gin.RouterGroup) {
 		r.POST("/docker/container/getList", apiDocker.Container.GetList)
 		r.POST("/docker/container/execSwitchActionByContainerID", apiDocker.Container.ExecSwitchActionByContainerID)
 		r.POST("/docker/container/getContainerIDByName", apiDocker.Container.GetContainerIDByName)
+		r.POST("/docker/container/getLogs", apiDocker.Container.GetContainerLogs)
+		r.POST("/docker/container/getInspect", apiDocker.Container.GetContainerInspect)
+		r.POST("/docker/container/remove", apiDocker.Container.RemoveContainer)
+		r.POST("/docker/container/restart", apiDocker.Container.RestartContainer)
+		r.POST("/docker/container/create", apiDocker.Container.CreateContainer)
 	}
 
 	// 公开模式（仅可以获取容器的状态）

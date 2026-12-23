@@ -7,6 +7,8 @@ import (
 	"happy-nasdash/biz"
 	"happy-nasdash/lib/cmn"
 	"happy-nasdash/lib/docker"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/docker/docker/api/types"
@@ -230,4 +232,177 @@ func (a *Container) GetContainerIDByName(c *gin.Context) {
 			Ports:      a.respPorts(info.Ports),
 		},
 	})
+}
+
+// 获取容器日志
+func (a *Container) GetContainerLogs(c *gin.Context) {
+	req := dockerApiStructs.ContainerLogsReq{}
+	if err := c.ShouldBindBodyWith(&req, binding.JSON); err != nil {
+		apiReturn.ErrorParamFomat(c, err.Error())
+		return
+	}
+
+	client, err := docker.NewClient()
+	if err != nil {
+		apiReturn.ErrorDockerClientFail(c, err.Error())
+		return
+	}
+	defer client.Close()
+
+	logs, err := client.ContainerLogs(req.ID, req.Tail)
+	if err != nil {
+		apiReturn.ErrorDocker(c, err.Error())
+		return
+	}
+
+	apiReturn.SuccessData(c, dockerApiStructs.ContainerLogsResp{Logs: logs})
+}
+
+// 获取容器详情
+func (a *Container) GetContainerInspect(c *gin.Context) {
+	req := dockerApiStructs.ContainerIDReq{}
+	if err := c.ShouldBindBodyWith(&req, binding.JSON); err != nil {
+		apiReturn.ErrorParamFomat(c, err.Error())
+		return
+	}
+
+	client, err := docker.NewClient()
+	if err != nil {
+		apiReturn.ErrorDockerClientFail(c, err.Error())
+		return
+	}
+	defer client.Close()
+
+	info, err := client.InspectContainer(req.ID)
+	if err != nil {
+		apiReturn.ErrorDocker(c, err.Error())
+		return
+	}
+
+	createTime := info.Created
+	if t, err := time.Parse(time.RFC3339Nano, info.Created); err == nil {
+		createTime = t.Format(cmn.TimeFormatMode1)
+	}
+
+	resp := dockerApiStructs.ContainerInspectResp{
+		ID:         info.ID,
+		Name:       strings.TrimPrefix(info.Name, "/"),
+		ImageID:    info.Image,
+		State:      info.State.Status,
+		CreateTime: createTime,
+		Mounts:     []string{},
+		Env:        []string{},
+	}
+
+	if info.Config != nil {
+		resp.Image = info.Config.Image
+		resp.Env = info.Config.Env
+		if len(info.Config.Cmd) > 0 {
+			resp.Command = strings.Join(info.Config.Cmd, " ")
+		}
+	}
+
+	if info.HostConfig != nil {
+		resp.RestartPolicy = string(info.HostConfig.RestartPolicy.Name)
+		resp.NetworkMode = string(info.HostConfig.NetworkMode)
+		resp.Mounts = info.HostConfig.Binds
+	}
+
+	// 端口：从 NetworkSettings.Ports 提取宿主机映射
+	for port, bindings := range info.NetworkSettings.Ports {
+		containerPort := dockerApiStructs.ContainerPort{
+			PrivatePort: uint16(port.Int()),
+			Type:        dockerApiStructs.PostType(port.Proto()),
+		}
+		if len(bindings) > 0 {
+			containerPort.IP = bindings[0].HostIP
+			if p, err := strconv.ParseUint(bindings[0].HostPort, 10, 16); err == nil {
+				containerPort.PublicPort = uint16(p)
+			}
+		}
+		resp.Ports = append(resp.Ports, containerPort)
+	}
+
+	apiReturn.SuccessData(c, resp)
+}
+
+// 删除容器
+func (a *Container) RemoveContainer(c *gin.Context) {
+	req := dockerApiStructs.ContainerRemoveReq{}
+	if err := c.ShouldBindBodyWith(&req, binding.JSON); err != nil {
+		apiReturn.ErrorParamFomat(c, err.Error())
+		return
+	}
+
+	client, err := docker.NewClient()
+	if err != nil {
+		apiReturn.ErrorDockerClientFail(c, err.Error())
+		return
+	}
+	defer client.Close()
+
+	if err := client.RemoveContainer(req.ID, req.Force); err != nil {
+		apiReturn.ErrorDocker(c, err.Error())
+		return
+	}
+	apiReturn.Success(c)
+}
+
+// 重启容器
+func (a *Container) RestartContainer(c *gin.Context) {
+	req := dockerApiStructs.ContainerIDReq{}
+	if err := c.ShouldBindBodyWith(&req, binding.JSON); err != nil {
+		apiReturn.ErrorParamFomat(c, err.Error())
+		return
+	}
+
+	client, err := docker.NewClient()
+	if err != nil {
+		apiReturn.ErrorDockerClientFail(c, err.Error())
+		return
+	}
+	defer client.Close()
+
+	if err := client.RestartContainer(req.ID); err != nil {
+		apiReturn.ErrorDocker(c, err.Error())
+		return
+	}
+	apiReturn.Success(c)
+}
+
+// 创建容器
+func (a *Container) CreateContainer(c *gin.Context) {
+	req := dockerApiStructs.ContainerCreateReq{}
+	if err := c.ShouldBindBodyWith(&req, binding.JSON); err != nil {
+		apiReturn.ErrorParamFomat(c, err.Error())
+		return
+	}
+
+	if req.Image == "" {
+		apiReturn.ErrorParamFomat(c, "image is required")
+		return
+	}
+
+	client, err := docker.NewClient()
+	if err != nil {
+		apiReturn.ErrorDockerClientFail(c, err.Error())
+		return
+	}
+	defer client.Close()
+
+	containerID, err := client.CreateContainer(docker.CreateContainerParams{
+		Image:         req.Image,
+		Name:          req.Name,
+		Ports:         req.Ports,
+		Envs:          req.Envs,
+		Volumes:       req.Volumes,
+		RestartPolicy: req.RestartPolicy,
+		NetworkMode:   req.NetworkMode,
+	})
+	if err != nil {
+		apiReturn.ErrorDocker(c, err.Error())
+		return
+	}
+
+	apiReturn.SuccessData(c, gin.H{"id": containerID})
 }

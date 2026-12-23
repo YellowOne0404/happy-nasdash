@@ -32,3 +32,38 @@ export function getContainerIDByName(name: string) {
     data: { name },
   })
 }
+
+export function getContainerLogs(id: string, tail: number) {
+  return post<Docker.Container.LogsResp>({
+    url: '/docker/container/getLogs',
+    data: { id, tail },
+  })
+}
+
+export function getContainerInspect(id: string) {
+  return post<Docker.Container.InspectInfo>({
+    url: '/docker/container/getInspect',
+    data: { id },
+  })
+}
+
+export function removeContainer(param: Docker.Container.RemoveReq) {
+  return post<void>({
+    url: '/docker/container/remove',
+    data: param,
+  })
+}
+
+export function restartContainer(id: string) {
+  return post<void>({
+    url: '/docker/container/restart',
+    data: { id },
+  })
+}
+
+export function createContainer(param: Docker.Container.CreateReq) {
+  return post<{ id: string }>({
+    url: '/docker/container/create',
+    data: param,
+  })
+}

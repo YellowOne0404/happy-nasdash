@@ -35,6 +35,40 @@ declare namespace Docker.Container {
         action:boolean
     }
 
+    interface LogsResp {
+        logs: string
+    }
+
+    interface InspectInfo {
+        id: string;
+        name: string;
+        image: string;
+        imageID: string;
+        state: string;
+        createTime: string;
+        command: string;
+        restartPolicy: string;
+        networkMode: string;
+        ports: Port[];
+        env: string[];
+        mounts: string[];
+    }
+
+    interface RemoveReq {
+        id: string
+        force: boolean
+    }
+
+    interface CreateReq {
+        name: string
+        image: string
+        ports: string[]
+        envs: string[]
+        volumes: string[]
+        restartPolicy: string
+        networkMode: string
+    }
+
     interface Stats {
         cpuPercent: number;
         memory: number;
@@ -50,5 +84,14 @@ declare namespace Docker.Container {
     
     
 
+}
+
+declare namespace Docker.Image {
+    interface Info {
+        id: string
+        tags: string[]
+        size: number
+        createTime: string
+    }
 }
 

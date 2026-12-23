@@ -1,13 +1,18 @@
 package docker
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"io"
+	"strconv"
 
 	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/filters"
 	"github.com/docker/docker/client"
+	"github.com/docker/docker/pkg/stdcopy"
+	"github.com/docker/go-connections/nat"
 )
 
 type Client struct {
@@ -164,4 +169,110 @@ func (c Client) NetworkExist(name string) bool {
 		return false
 	}
 	return len(networks) > 0
+}
+
+func (c Client) ContainerLogs(containerID string, tail int) (string, error) {
+	info, err := c.InspectContainer(containerID)
+	if err != nil {
+		return "", err
+	}
+
+	options := container.LogsOptions{
+		ShowStdout: true,
+		ShowStderr: true,
+		Tail:       strconv.Itoa(tail),
+	}
+	reader, err := c.cli.ContainerLogs(context.Background(), containerID, options)
+	if err != nil {
+		return "", err
+	}
+	defer reader.Close()
+
+	// TTY 容器日志为原始流，非 TTY 为多路复用帧流
+	if info.Config != nil && info.Config.Tty {
+		data, err := io.ReadAll(reader)
+		if err != nil {
+			return "", err
+		}
+		return string(data), nil
+	}
+
+	var outBuf, errBuf bytes.Buffer
+	if _, err := stdcopy.StdCopy(&outBuf, &errBuf, reader); err != nil {
+		return "", err
+	}
+	return outBuf.String() + errBuf.String(), nil
+}
+
+func (c Client) RestartContainer(containerID string) error {
+	return c.cli.ContainerRestart(context.Background(), containerID, container.StopOptions{})
+}
+
+func (c Client) RemoveContainer(containerID string, force bool) error {
+	return c.cli.ContainerRemove(context.Background(), containerID, types.ContainerRemoveOptions{Force: force})
+}
+
+type CreateContainerParams struct {
+	Image         string
+	Name          string
+	Ports         []string // "host:container/tcp" 或 "container/tcp"
+	Envs          []string // "KEY=VALUE"
+	Volumes       []string // "host:container"
+	RestartPolicy string   // no | always | on-failure | unless-stopped
+	NetworkMode   string   // bridge | host | none
+}
+
+func (c Client) CreateContainer(p CreateContainerParams) (string, error) {
+	ctx := context.Background()
+
+	if ok, err := c.CheckImageExist(p.Image); err != nil {
+		return "", err
+	} else if !ok {
+		if _, err := c.cli.ImagePull(ctx, p.Image, types.ImagePullOptions{}); err != nil {
+			return "", err
+		}
+	}
+
+	portSet, portMap, err := nat.ParsePortSpecs(p.Ports)
+	if err != nil {
+		return "", err
+	}
+
+	config := &container.Config{
+		Image:        p.Image,
+		Env:          p.Envs,
+		ExposedPorts: portSet,
+	}
+
+	restartPolicyName := container.RestartPolicyMode(p.RestartPolicy)
+	if restartPolicyName == "" {
+		restartPolicyName = container.RestartPolicyDisabled
+	}
+
+	hostConfig := &container.HostConfig{
+		PortBindings:  portMap,
+		Binds:         p.Volumes,
+		RestartPolicy: container.RestartPolicy{Name: restartPolicyName},
+		NetworkMode:   container.NetworkMode(p.NetworkMode),
+	}
+
+	resp, err := c.cli.ContainerCreate(ctx, config, hostConfig, nil, nil, p.Name)
+	if err != nil {
+		return "", err
+	}
+
+	if err := c.cli.ContainerStart(ctx, resp.ID, container.StartOptions{}); err != nil {
+		return resp.ID, err
+	}
+
+	return resp.ID, nil
+}
+
+func (c Client) ListImages() ([]types.ImageSummary, error) {
+	return c.cli.ImageList(context.Background(), types.ImageListOptions{})
+}
+
+func (c Client) RemoveImage(imageID string, force bool) error {
+	_, err := c.cli.ImageRemove(context.Background(), imageID, types.ImageRemoveOptions{Force: force})
+	return err
 }
