@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1
+
 # build frontend
 FROM node AS web_image
 
@@ -12,7 +14,7 @@ COPY ./package.json /build
 
 COPY ./pnpm-lock.yaml /build
 
-RUN pnpm install
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store pnpm install
 
 COPY . /build
 
@@ -32,9 +34,12 @@ COPY ./service .
 # RUN sed -i "s@dl-cdn.alpinelinux.org@mirrors.aliyun.com@g" /etc/apk/repositories \
 #     && go env -w GOPROXY=https://goproxy.cn,direct
 
-RUN apk add --no-cache bash curl gcc git musl-dev
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add bash curl gcc git musl-dev
 
-RUN go env -w GO111MODULE=on \
+RUN --mount=type=cache,target=/root/.cache/go-build \
+    --mount=type=cache,target=/go/pkg/mod \
+    go env -w GO111MODULE=on \
     && export PATH=$PATH:/go/bin \
     && go install -a -v github.com/go-bindata/go-bindata/...@latest \
     && go install -a -v github.com/elazarl/go-bindata-assetfs/...@latest \
