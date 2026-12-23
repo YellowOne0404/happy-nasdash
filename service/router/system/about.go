@@ -1,7 +1,7 @@
 package system
 
 import (
-	"sun-panel/api/api_v1"
+	"happy-nasdash/api/api_v1"
 
 	"github.com/gin-gonic/gin"
 )

@@ -2,9 +2,9 @@ package biz
 
 import (
 	"errors"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
-	"sun-panel/models"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cmn"
+	"happy-nasdash/models"
 
 	"gorm.io/gorm"
 )

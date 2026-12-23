@@ -201,7 +201,7 @@ onMounted(() => {
             Powered By <a
               href="https://github.com/hslr-s/sun-panel" target="_blank"
               class="ml-[5px]"
-            >Sun-Panel</a>
+            >happy-nasdash</a>
           </div>
         </NForm>
       </NCard>

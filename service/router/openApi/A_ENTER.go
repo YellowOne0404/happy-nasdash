@@ -1,7 +1,7 @@
 package openApi
 
 import (
-	v1 "sun-panel/router/openApi/v1"
+	v1 "happy-nasdash/router/openApi/v1"
 
 	"github.com/gin-gonic/gin"
 )

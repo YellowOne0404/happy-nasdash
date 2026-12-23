@@ -1,6 +1,6 @@
 package panelApiStructs
 
-import "sun-panel/biz"
+import "happy-nasdash/biz"
 
 type GlobalSettingSite struct {
 	biz.GlobalSettingSiteSetting

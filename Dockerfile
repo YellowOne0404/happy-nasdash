@@ -21,7 +21,7 @@ RUN pnpm run build
 # build backend
 # 最新alpine3.19导致sqlite3编译失败(https://github.com/mattn/go-sqlite3/issues/1164，
 # 临时解决方案:https://github.com/mattn/go-sqlite3/pull/1177)
-# sun-panel暂时解决方案使用golang:1.21-alpine3.18（因旧版本使用没问题，短期内较稳定） 
+# happy-nasdash暂时解决方案使用golang:1.21-alpine3.18（因旧版本使用没问题，短期内较稳定） 
 FROM golang:1.21-alpine3.18 as server_image
 
 WORKDIR /build
@@ -40,7 +40,7 @@ RUN go env -w GO111MODULE=on \
     && go install -a -v github.com/elazarl/go-bindata-assetfs/...@latest \
     && go-bindata-assetfs -o=assets/bindata.go -pkg=assets assets/... \
     && go mod tidy \
-    && go build -o sun-panel --ldflags="-X sun-panel/global.RUNCODE=release -X sun-panel/global.ISDOCKER=true" main.go
+    && go build -o happy-nasdash --ldflags="-X happy-nasdash/global.RUNCODE=release -X happy-nasdash/global.ISDOCKER=true" main.go
 
 
 
@@ -51,7 +51,7 @@ WORKDIR /app
 
 COPY --from=web_image /build/dist /app/web
 
-COPY --from=server_image /build/sun-panel /app/sun-panel
+COPY --from=server_image /build/happy-nasdash /app/happy-nasdash
 
 # 中国国内源
 # RUN sed -i "s@dl-cdn.alpinelinux.org@mirrors.aliyun.com@g" /etc/apk/repositories
@@ -59,7 +59,7 @@ COPY --from=server_image /build/sun-panel /app/sun-panel
 EXPOSE 3002
 
 RUN apk add --no-cache bash ca-certificates su-exec tzdata \
-    && chmod +x ./sun-panel \
-    && ./sun-panel -config-reset
+    && chmod +x ./happy-nasdash \
+    && ./happy-nasdash -config-reset
 
-CMD ./sun-panel
+CMD ./happy-nasdash

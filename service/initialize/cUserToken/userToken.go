@@ -1,8 +1,8 @@
 package cUserToken
 
 import (
-	"sun-panel/global"
-	"sun-panel/lib/cache"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cache"
 
 	"time"
 )

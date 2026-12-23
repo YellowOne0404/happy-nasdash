@@ -1,9 +1,9 @@
 package panelApiStructs
 
 import (
-	"sun-panel/api/api_v1/common/apiData/commonApiStructs"
-	"sun-panel/models"
-	"sun-panel/models/datatype"
+	"happy-nasdash/api/api_v1/common/apiData/commonApiStructs"
+	"happy-nasdash/models"
+	"happy-nasdash/models/datatype"
 )
 
 type ItemInfo struct {

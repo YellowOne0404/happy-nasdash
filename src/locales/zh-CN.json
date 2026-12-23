@@ -141,7 +141,7 @@
       "customDangerAlert": "这是一个危险的操作，请不要填入不被信任的代码，这样可能会导致隐私泄露、布局错乱或者被攻击等。如果未生效请清理浏览器缓存",
       "customImageURL": "自定义图片地址（支持 API 地址）",
       "customJSAndCss": "自定义JS和CSS文件",
-      "customJSAndCssAlert": "如果没有PRO授权，可以进入到安装Sun-Panel的NAS或服务器，找到“自定义”的路径（{path}）直接修改和保存文件，仍然是生效的",
+      "customJSAndCssAlert": "如果没有PRO授权，可以进入到安装happy-nasdash的NAS或服务器，找到“自定义”的路径（{path}）直接修改和保存文件，仍然是生效的",
       "favicon": "站点图标",
       "isEnableItemCardCache": "启用项目卡片数据缓存",
       "isEnableItemCardCacheTip": "是否启用项目卡片数据缓存，启用后可以提升分组和卡片加载速度",
@@ -162,7 +162,7 @@
       "textAutoColor": "如果颜色设置为纯白色（#ffffff），文字颜色会随卡片背景颜色的明暗度自动调节黑色或者白色"
     },
     "openApi": {
-      "alertText": "Sun-Panel提供了开放接口，可以通过开发来实现添加项目等操作，具体请参考：",
+      "alertText": "happy-nasdash提供了开放接口，可以通过开发来实现添加项目等操作，具体请参考：",
       "apiUrl": "接口地址",
       "autoDomainWarning": "这里的域名是自动获取的，开发时请根据实际情况填写",
       "deactivate": "停用",
@@ -204,7 +204,7 @@
     "add": "添加",
     "addCardToGroup": "添加到卡片分组",
     "addSuccess": "添加成功",
-    "appName": "Sun-Panel",
+    "appName": "happy-nasdash",
     "backgroundColor": "背景颜色",
     "cancel": "取消",
     "confirm": "确定",
@@ -393,9 +393,9 @@
     "welcomeMessage": "欢迎回来！"
   },
   "panelHome": {
-    "changeToLanModel": "将 Sun-Panel 切换为内网环境",
+    "changeToLanModel": "将 happy-nasdash 切换为内网环境",
     "changeToLanModelSuccess": "已经切换到内网环境",
-    "changeToWanModel": "将 Sun-Panel 切换为公网环境",
+    "changeToWanModel": "将 happy-nasdash 切换为公网环境",
     "changeToWanModelSuccess": "已经切换到公网环境",
     "goToLogin": "前往登录",
     "openLanUrl": "打开局域网地址",

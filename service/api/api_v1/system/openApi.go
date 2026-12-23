@@ -2,11 +2,11 @@ package system
 
 import (
 	"errors"
-	"sun-panel/api/api_v1/common/apiData/systemApiStructs"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/openAPI_v1/common/base"
-	"sun-panel/biz"
-	"sun-panel/global"
+	"happy-nasdash/api/api_v1/common/apiData/systemApiStructs"
+	"happy-nasdash/api/api_v1/common/apiReturn"
+	"happy-nasdash/api/openAPI_v1/common/base"
+	"happy-nasdash/biz"
+	"happy-nasdash/global"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

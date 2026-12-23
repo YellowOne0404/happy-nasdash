@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"sun-panel/assets"
+	"happy-nasdash/assets"
 	"time"
 )
 

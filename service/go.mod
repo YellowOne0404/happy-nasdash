@@ -1,4 +1,4 @@
-module sun-panel
+module happy-nasdash
 
 go 1.21
 

@@ -1,8 +1,8 @@
 package apiReturn
 
 import (
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cmn"
 	"time"
 
 	"github.com/gin-gonic/gin"

@@ -1,8 +1,8 @@
 package biz
 
 import (
-	"sun-panel/global"
-	"sun-panel/models"
+	"happy-nasdash/global"
+	"happy-nasdash/models"
 )
 
 type ItemGroupType struct {

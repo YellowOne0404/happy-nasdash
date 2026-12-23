@@ -1,7 +1,7 @@
 package models
 
 import (
-	"sun-panel/models/datatype"
+	"happy-nasdash/models/datatype"
 
 	"gorm.io/gorm"
 )

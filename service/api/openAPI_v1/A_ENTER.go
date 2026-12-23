@@ -1,6 +1,6 @@
 package openAPI_v1
 
-import "sun-panel/api/openAPI_v1/panel"
+import "happy-nasdash/api/openAPI_v1/panel"
 
 type OpenApiGroup struct {
 	PanelApiGroup panel.PanelApiGroup

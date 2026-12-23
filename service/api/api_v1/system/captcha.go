@@ -3,8 +3,8 @@ package system
 import (
 	"encoding/base64"
 	"strconv"
-	"sun-panel/lib/captcha"
-	"sun-panel/lib/cmn"
+	"happy-nasdash/lib/captcha"
+	"happy-nasdash/lib/cmn"
 
 	"github.com/gin-gonic/gin"
 )

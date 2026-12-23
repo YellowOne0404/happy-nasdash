@@ -1,9 +1,9 @@
 package middleware
 
 import (
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/global"
-	"sun-panel/models"
+	"happy-nasdash/api/api_v1/common/apiReturn"
+	"happy-nasdash/global"
+	"happy-nasdash/models"
 
 	"github.com/gin-gonic/gin"
 )

@@ -1,12 +1,12 @@
 package global
 
 import (
-	"sun-panel/initialize/database"
-	"sun-panel/lib/cache"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/lib/iniConfig"
-	"sun-panel/lib/language"
-	"sun-panel/models"
+	"happy-nasdash/initialize/database"
+	"happy-nasdash/lib/cache"
+	"happy-nasdash/lib/cmn/systemSetting"
+	"happy-nasdash/lib/iniConfig"
+	"happy-nasdash/lib/language"
+	"happy-nasdash/models"
 
 	redis "github.com/redis/go-redis/v9"
 	"go.uber.org/zap"

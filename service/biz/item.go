@@ -3,8 +3,8 @@ package biz
 import (
 	"encoding/json"
 	"errors"
-	"sun-panel/global"
-	"sun-panel/models"
+	"happy-nasdash/global"
+	"happy-nasdash/models"
 )
 
 type ItemType struct {

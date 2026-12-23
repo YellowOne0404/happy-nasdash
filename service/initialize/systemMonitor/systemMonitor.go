@@ -1,9 +1,9 @@
 package systemMonitor
 
 import (
-	"sun-panel/global"
-	"sun-panel/lib/cache"
-	"sun-panel/lib/monitor"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cache"
+	"happy-nasdash/lib/monitor"
 	"time"
 )
 

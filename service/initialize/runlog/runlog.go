@@ -2,8 +2,8 @@ package runlog
 
 import (
 	"os"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cmn"
 
 	"go.uber.org/zap"
 )

@@ -2,7 +2,7 @@ package biz
 
 import (
 	"errors"
-	"sun-panel/lib/captcha"
+	"happy-nasdash/lib/captcha"
 
 	"github.com/gin-gonic/gin"
 )

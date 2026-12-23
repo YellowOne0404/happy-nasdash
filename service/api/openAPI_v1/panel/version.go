@@ -1,8 +1,8 @@
 package panel
 
 import (
-	"sun-panel/api/openAPI_v1/common/apiReturn"
-	"sun-panel/lib/cmn"
+	"happy-nasdash/api/openAPI_v1/common/apiReturn"
+	"happy-nasdash/lib/cmn"
 
 	"github.com/gin-gonic/gin"
 )

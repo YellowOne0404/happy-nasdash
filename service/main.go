@@ -2,8 +2,8 @@ package main
 
 import (
 	"log"
-	"sun-panel/initialize"
-	"sun-panel/router"
+	"happy-nasdash/initialize"
+	"happy-nasdash/router"
 )
 
 func main() {

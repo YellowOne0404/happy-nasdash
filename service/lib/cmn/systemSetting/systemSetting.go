@@ -3,8 +3,8 @@ package systemSetting
 import (
 	"encoding/json"
 	"errors"
-	"sun-panel/lib/cache"
-	"sun-panel/models"
+	"happy-nasdash/lib/cache"
+	"happy-nasdash/models"
 
 	"gorm.io/gorm"
 )

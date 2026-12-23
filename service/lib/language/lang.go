@@ -3,8 +3,8 @@ package language
 import (
 	"os"
 	"strings"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/iniConfig"
+	"happy-nasdash/lib/cmn"
+	"happy-nasdash/lib/iniConfig"
 )
 
 type LangStructObj struct {

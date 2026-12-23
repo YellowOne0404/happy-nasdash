@@ -1,11 +1,11 @@
 {
-  "name": "sun-panel",
+  "name": "happy-nasdash",
   "version": "0.0.0",
   "private": false,
-  "description": "Sun-Panel Web",
+  "description": "happy-nasdash Web",
   "author": "BraisedHunter <95302870@qq.com>",
   "keywords": [
-    "Sun-Panel",
+    "happy-nasdash",
     "vue"
   ],
   "scripts": {

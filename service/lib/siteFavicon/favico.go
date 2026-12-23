@@ -11,7 +11,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"sun-panel/lib/cmn"
+	"happy-nasdash/lib/cmn"
 	"time"
 
 	"github.com/PuerkitoBio/goquery"

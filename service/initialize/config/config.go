@@ -4,10 +4,10 @@ import (
 	"bytes"
 	"os"
 	"path"
-	"sun-panel/assets"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/iniConfig"
+	"happy-nasdash/assets"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cmn"
+	"happy-nasdash/lib/iniConfig"
 )
 
 var (

@@ -1,11 +1,11 @@
 package middleware
 
 import (
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/models"
+	"happy-nasdash/api/api_v1/common/apiReturn"
+	"happy-nasdash/api/api_v1/common/base"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cmn/systemSetting"
+	"happy-nasdash/models"
 
 	"sync"
 

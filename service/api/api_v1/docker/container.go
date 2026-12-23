@@ -2,11 +2,11 @@ package docker
 
 import (
 	"context"
-	"sun-panel/api/api_v1/common/apiData/dockerApiStructs"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/biz"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/docker"
+	"happy-nasdash/api/api_v1/common/apiData/dockerApiStructs"
+	"happy-nasdash/api/api_v1/common/apiReturn"
+	"happy-nasdash/biz"
+	"happy-nasdash/lib/cmn"
+	"happy-nasdash/lib/docker"
 	"time"
 
 	"github.com/docker/docker/api/types"

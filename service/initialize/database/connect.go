@@ -4,8 +4,8 @@ import (
 	"log"
 	"os"
 	"path"
-	"sun-panel/lib/cmn"
-	"sun-panel/models"
+	"happy-nasdash/lib/cmn"
+	"happy-nasdash/models"
 	"time"
 
 	"gorm.io/driver/mysql"

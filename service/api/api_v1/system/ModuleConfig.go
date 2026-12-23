@@ -1,10 +1,10 @@
 package system
 
 import (
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/models"
+	"happy-nasdash/api/api_v1/common/apiReturn"
+	"happy-nasdash/api/api_v1/common/base"
+	"happy-nasdash/global"
+	"happy-nasdash/models"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"

@@ -1,9 +1,9 @@
 package userToken
 
 import (
-	"sun-panel/global"
-	"sun-panel/lib/cache"
-	"sun-panel/models"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cache"
+	"happy-nasdash/models"
 
 	"time"
 )

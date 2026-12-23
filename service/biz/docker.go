@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"io"
 	"strings"
-	"sun-panel/api/api_v1/common/apiData/dockerApiStructs"
-	"sun-panel/lib/docker"
+	"happy-nasdash/api/api_v1/common/apiData/dockerApiStructs"
+	"happy-nasdash/lib/docker"
 
 	"github.com/docker/docker/api/types"
 )

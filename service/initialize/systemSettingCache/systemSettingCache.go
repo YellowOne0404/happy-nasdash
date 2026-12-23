@@ -1,8 +1,8 @@
 package systemSettingCache
 
 import (
-	"sun-panel/global"
-	"sun-panel/lib/cmn/systemSetting"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cmn/systemSetting"
 	"time"
 )
 

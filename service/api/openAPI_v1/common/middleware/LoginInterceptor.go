@@ -2,8 +2,8 @@ package middleware
 
 import (
 	"errors"
-	"sun-panel/api/openAPI_v1/common/apiReturn"
-	"sun-panel/biz"
+	"happy-nasdash/api/openAPI_v1/common/apiReturn"
+	"happy-nasdash/biz"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

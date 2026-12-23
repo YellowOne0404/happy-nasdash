@@ -6,15 +6,15 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"sun-panel/biz"
-	"sun-panel/global"
+	"happy-nasdash/biz"
+	"happy-nasdash/global"
 
-	// "sun-panel/router/admin"
+	// "happy-nasdash/router/admin"
 
-	"sun-panel/router/docker"
-	"sun-panel/router/openApi"
-	"sun-panel/router/panel"
-	"sun-panel/router/system"
+	"happy-nasdash/router/docker"
+	"happy-nasdash/router/openApi"
+	"happy-nasdash/router/panel"
+	"happy-nasdash/router/system"
 
 	"github.com/gin-gonic/gin"
 )
@@ -38,7 +38,7 @@ func InitRouters() {
 	httpAddress := fmt.Sprintf("%s:%d", addr, httpPort)
 	httpsAddress := fmt.Sprintf("%s:%d", addr, httpsPort)
 
-	global.Logger.Info("Sun-Panel is Started.")
+	global.Logger.Info("happy-nasdash is Started.")
 
 	global.Logger.Info("HTTP: ", httpAddress)
 
@@ -108,7 +108,7 @@ func InitRouter(router *gin.Engine) *gin.Engine {
 			}
 
 			if globalSettingSiteSetting.Title == "" {
-				globalSettingSiteSetting.Title = "Sun-Panel"
+				globalSettingSiteSetting.Title = "happy-nasdash"
 			}
 
 			// 替换内容中的占位符 ( 模版变量格式:{{__VAR__}} )

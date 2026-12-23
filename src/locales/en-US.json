@@ -141,7 +141,7 @@
       "customDangerAlert": "This is a dangerous operation. Please do not fill in untrusted code, which may lead to privacy leaks, layout confusion, or attacks. \nIf it does not take effect, please clear your browser cache.",
       "customImageURL": "Customize image URL (supported API address)",
       "customJSAndCss": "Custom JS and CSS files",
-      "customJSAndCssAlert": "If you do not have PRO authorization, you can enter the NAS or server where Sun-Panel is installed, find the \"custom\" path ({path}), modify and save the file directly, and it will still be effective.",
+      "customJSAndCssAlert": "If you do not have PRO authorization, you can enter the NAS or server where happy-nasdash is installed, find the \"custom\" path ({path}), modify and save the file directly, and it will still be effective.",
       "favicon": "site icon",
       "isEnableItemCardCache": "Enable item card data cache",
       "isEnableItemCardCacheTip": "Whether to enable project card data caching, it can improve grouping and card loading speed after activation",
@@ -162,7 +162,7 @@
       "textAutoColor": "If the color is set to pure white (#FFFFFF), the text color will automatically adjust the black or white with the lightness of the background color of the card"
     },
     "openApi": {
-      "alertText": "Sun-Panel provides an open interface that can be used to add projects and other operations through development. For details, please refer to:",
+      "alertText": "happy-nasdash provides an open interface that can be used to add projects and other operations through development. For details, please refer to:",
       "apiUrl": "API Url",
       "autoDomainWarning": "The domain name here is automatically obtained. Please fill it in according to the actual situation during development.",
       "deactivate": "Deactivate",
@@ -204,7 +204,7 @@
     "add": "Add",
     "addCardToGroup": "Add to card group",
     "addSuccess": "Added successfully",
-    "appName": "Sun-Panel",
+    "appName": "happy-nasdash",
     "backgroundColor": "Background color",
     "cancel": "Cancel",
     "confirm": "Confirm",
@@ -393,9 +393,9 @@
     "welcomeMessage": "Welcome back!"
   },
   "panelHome": {
-    "changeToLanModel": "Switch Sun-Panel to the internal network environment",
+    "changeToLanModel": "Switch happy-nasdash to the internal network environment",
     "changeToLanModelSuccess": "Already switched to intranet network environment",
-    "changeToWanModel": "Switch Sun-Panel to the public network environment",
+    "changeToWanModel": "Switch happy-nasdash to the public network environment",
     "changeToWanModelSuccess": "Already switched to public network environment",
     "goToLogin": "Go to login",
     "openLanUrl": "Open LAN URL",

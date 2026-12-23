@@ -1,8 +1,8 @@
 package global
 
 import (
-	"sun-panel/lib/cache"
-	"sun-panel/structs"
+	"happy-nasdash/lib/cache"
+	"happy-nasdash/structs"
 	"time"
 )
 

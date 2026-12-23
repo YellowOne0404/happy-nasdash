@@ -5,19 +5,19 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"sun-panel/global"
-	"sun-panel/initialize/cUserToken"
-	"sun-panel/initialize/config"
-	"sun-panel/initialize/database"
-	"sun-panel/initialize/lang"
-	"sun-panel/initialize/other"
-	"sun-panel/initialize/redis"
-	"sun-panel/initialize/runlog"
-	"sun-panel/initialize/systemSettingCache"
-	"sun-panel/initialize/userToken"
-	"sun-panel/lib/cmn"
-	"sun-panel/models"
-	"sun-panel/structs"
+	"happy-nasdash/global"
+	"happy-nasdash/initialize/cUserToken"
+	"happy-nasdash/initialize/config"
+	"happy-nasdash/initialize/database"
+	"happy-nasdash/initialize/lang"
+	"happy-nasdash/initialize/other"
+	"happy-nasdash/initialize/redis"
+	"happy-nasdash/initialize/runlog"
+	"happy-nasdash/initialize/systemSettingCache"
+	"happy-nasdash/initialize/userToken"
+	"happy-nasdash/lib/cmn"
+	"happy-nasdash/models"
+	"happy-nasdash/structs"
 	"time"
 
 	"log"
@@ -224,7 +224,7 @@ func Logo() {
 
 	versionInfo := cmn.GetSysVersionInfo()
 	fmt.Println("Version:", versionInfo.Version)
-	fmt.Println("Welcome to the Sun-Panel.")
-	fmt.Println("Project address:", "https://github.com/hslr-s/sun-panel")
+	fmt.Println("Welcome to the happy-nasdash.")
+	fmt.Println("Project address:", "https://github.com/hslr-s/happy-nasdash")
 
 }

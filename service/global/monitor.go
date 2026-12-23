@@ -1,7 +1,7 @@
 package global
 
 import (
-	"sun-panel/lib/monitor"
+	"happy-nasdash/lib/monitor"
 )
 
 const (

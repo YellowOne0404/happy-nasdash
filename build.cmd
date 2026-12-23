@@ -13,6 +13,6 @@ go install -a github.com/elazarl/go-bindata-assetfs/...@latest
 cd service
 go-bindata-assetfs -o=assets/bindata.go -pkg=assets assets/...
 set PATH=%PATH%;D:\WSL\TDM-GCC-64\bin
-go build -o ./target/sun-panel.exe --ldflags="-X sun-panel/global.RUNCODE=release" main.go
+go build -o ./target/happy-nasdash.exe --ldflags="-X happy-nasdash/global.RUNCODE=release" main.go
 echo 生成最终产物
 xcopy /s /q ..\dist\** .\target\web\

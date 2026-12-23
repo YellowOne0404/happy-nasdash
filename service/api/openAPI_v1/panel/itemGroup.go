@@ -3,12 +3,12 @@ package panel
 import (
 	"errors"
 	"strings"
-	"sun-panel/api/openAPI_v1/common/apiReturn"
-	"sun-panel/api/openAPI_v1/common/base"
-	"sun-panel/api/openAPI_v1/common/types"
-	"sun-panel/biz"
-	"sun-panel/global"
-	"sun-panel/models"
+	"happy-nasdash/api/openAPI_v1/common/apiReturn"
+	"happy-nasdash/api/openAPI_v1/common/base"
+	"happy-nasdash/api/openAPI_v1/common/types"
+	"happy-nasdash/biz"
+	"happy-nasdash/global"
+	"happy-nasdash/models"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"

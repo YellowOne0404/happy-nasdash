@@ -1,7 +1,7 @@
 package panelApiStructs
 
 import (
-	"sun-panel/models"
+	"happy-nasdash/models"
 )
 
 type ItemGroupInfoCardStyle struct {

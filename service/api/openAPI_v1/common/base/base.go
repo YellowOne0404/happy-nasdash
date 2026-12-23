@@ -1,8 +1,8 @@
 package base
 
 import (
-	"sun-panel/global"
-	"sun-panel/models"
+	"happy-nasdash/global"
+	"happy-nasdash/models"
 
 	"github.com/gin-gonic/gin"
 )

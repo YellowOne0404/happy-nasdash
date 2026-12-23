@@ -2,9 +2,9 @@ package lang
 
 import (
 	"os"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/language"
+	"happy-nasdash/global"
+	"happy-nasdash/lib/cmn"
+	"happy-nasdash/lib/language"
 )
 
 func LangInit(lang string) {

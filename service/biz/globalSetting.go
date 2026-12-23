@@ -1,7 +1,7 @@
 package biz
 
 import (
-	"sun-panel/global"
+	"happy-nasdash/global"
 )
 
 type GlobalSettingType struct {
